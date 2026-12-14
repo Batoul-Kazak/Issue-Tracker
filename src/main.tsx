@@ -5,10 +5,10 @@ import App from "./App.tsx";
 import { Toaster } from "sonner";
 
 async function enableMocking() {
-  if (import.meta.env.DEV) {
-    const { worker } = await import("./mocks/browser");
-    return worker.start({});
-  }
+  // if (import.meta.env.DEV) {
+  const { worker } = await import("./mocks/browser");
+  return worker.start({});
+  // }
   return Promise.resolve();
 }
 
