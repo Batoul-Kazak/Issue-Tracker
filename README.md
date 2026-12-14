@@ -24,5 +24,5 @@ A modern, enterprise-style Issue Tracker built with **React** and **TypeScript**
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Batoul-Kazak/issue-tracker.git
+   git clone https://github.com/Batoul-Kazak/Issue-Tracker.git
    ```
