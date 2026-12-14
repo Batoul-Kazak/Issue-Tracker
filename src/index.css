@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --text-display: 2.25rem;
+  --text-heading: 1.5rem;
+  --text-body: 1rem;
+
+  /* Brand Palette */
+  --color-brand-900: oklch(0.21 0.06 265);
+  --color-brand-700: oklch(0.46 0.1 185);
+  --color-brand-500: oklch(0.66 0.12 180);
+  --color-brand-100: oklch(0.93 0.07 175);
+  --color-destructive: oklch(0.72 0.19 25);
+  --color-surface-dark: oklch(0.2 0.04 260);
+  --color-surface-dark-hover: oklch(0.26 0.04 260);
+
+  /* Shadcn CSS Variable Mappings (Light Mode) */
+  --color-primary: oklch(0.66 0.12 180);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.21 0.06 265);
+  --color-muted: oklch(0.95 0.01 260);
+  --color-muted-foreground: oklch(0.5 0.02 260);
+  --color-border: oklch(0.9 0.01 260);
+  --color-input: oklch(0.9 0.01 260);
+  --color-ring: oklch(0.66 0.12 180);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.21 0.06 265);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.21 0.06 265);
+}
+
+/* Light Mode Body */
+body {
+  font-family: var(--font-sans);
+  background-image: url("/background-light.jpg");
+  background-color: #ffffff;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--color-brand-900);
+  transition:
+    background-image 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Dark Mode: Override shadcn variables + body */
+.dark {
+  --color-primary: oklch(0.66 0.12 180);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-background: oklch(0.15 0.05 265);
+  --color-foreground: oklch(0.98 0.003 248);
+  --color-muted: oklch(0.28 0.04 260);
+  --color-muted-foreground: oklch(0.7 0.02 260);
+  --color-border: oklch(0.35 0.04 260);
+  --color-input: oklch(0.35 0.04 260);
+  --color-ring: oklch(0.66 0.12 180);
+  --color-popover: oklch(0.2 0.04 260);
+  --color-popover-foreground: oklch(0.98 0.003 248);
+  --color-card: oklch(0.2 0.04 260);
+  --color-card-foreground: oklch(0.98 0.003 248);
+  --color-destructive: oklch(0.72 0.19 25);
+}
+
+.dark body {
+  background-image: url("/background-dark.jpg");
+  background-color: oklch(0.15 0.05 265);
+  color: oklch(0.98 0.003 248);
+}
