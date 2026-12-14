@@ -2,7 +2,7 @@
 
 A modern, enterprise-style Issue Tracker built with **React** and **TypeScript**. Designed with a frontend-first architecture, it features robust role-based access control (RBAC), a polished glassmorphism UI, and a fully mocked backend to simulate real-world SaaS workflows.
 
-🔗 **Live Demo:**
+🔗 **Live Demo:** https://issue-tracker-flax-nine.vercel.app
 
 ## ✨ Key Features
 
