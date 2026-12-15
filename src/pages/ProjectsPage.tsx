@@ -52,46 +52,48 @@ export function ProjectsPage() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        {projects?.map((project) => (
-          <div
-            key={project.id}
-            className="bg-gradient-to-tl from-white/80 to-white dark:from-surface-dark/80 dark:to-surface-dark p-4 md:p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow"
-          >
-            <div className="flex justify-between items-start mb-2">
-              <h3 className="text-lg font-semibold text-brand-900 dark:text-brand-100 truncate pr-2">
-                {project.name}
-              </h3>
-              <span className="bg-gray-100 dark:bg-brand-900 text-gray-600 dark:text-brand-100 text-xs px-2 py-1 rounded shrink-0">
-                {project.key}
-              </span>
-            </div>
-            <p className="text-gray-600 dark:text-gray-300 text-sm line-clamp-2">
-              {project.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2 mt-4">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => navigate(`/projects/${project.id}/issues`)}
+        {projects
+          ? projects?.map((project) => (
+              <div
+                key={project.id}
+                className="bg-gradient-to-tl from-white/80 to-white dark:from-surface-dark/80 dark:to-surface-dark p-4 md:p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow"
               >
-                View Issues
-              </Button>
-              <RequireRole role="admin">
-                <CreateProjectModal project={project} />
-              </RequireRole>
-              <RequireRole role="admin">
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  onClick={() => deleteProject(project.id)}
-                >
-                  Delete
-                </Button>
-              </RequireRole>
-            </div>
-          </div>
-        ))}
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="text-lg font-semibold text-brand-900 dark:text-brand-100 truncate pr-2">
+                    {project.name}
+                  </h3>
+                  <span className="bg-gray-100 dark:bg-brand-900 text-gray-600 dark:text-brand-100 text-xs px-2 py-1 rounded shrink-0">
+                    {project.key}
+                  </span>
+                </div>
+                <p className="text-gray-600 dark:text-gray-300 text-sm line-clamp-2">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mt-4">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => navigate(`/projects/${project.id}/issues`)}
+                  >
+                    View Issues
+                  </Button>
+                  <RequireRole role="admin">
+                    <CreateProjectModal project={project} />
+                  </RequireRole>
+                  <RequireRole role="admin">
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => deleteProject(project.id)}
+                    >
+                      Delete
+                    </Button>
+                  </RequireRole>
+                </div>
+              </div>
+            ))
+          : "No projects found"}
       </div>
     </div>
   );

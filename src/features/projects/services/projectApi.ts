@@ -1,6 +1,7 @@
 import apiClient from "@/lib/api/axios";
 import type { MockProject } from "@/mocks/data/projects";
 import type { CreateProjectFormData } from "../schemas/projectSchema";
+import type { TeamMemberWithUser } from "@/mocks/data/projectTeams";
 
 export async function getProjects(search = ""): Promise<MockProject[]> {
   const response = await apiClient.get("/projects", {
@@ -28,5 +29,12 @@ export async function updateProject(id: string, data: CreateProjectFormData) {
 
 export async function getProject(id: string): Promise<MockProject> {
   const response = await apiClient.get(`/projects/${id}`);
+  return response.data;
+}
+
+export async function getProjectTeam(
+  projectId: string | undefined,
+): Promise<TeamMemberWithUser[]> {
+  const response = await apiClient.get(`/projects/${projectId}/team`);
   return response.data;
 }
