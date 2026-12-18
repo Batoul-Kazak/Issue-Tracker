@@ -11,6 +11,7 @@ export interface MockIssue {
   assigneeId: string | null;
   createdAt: string;
   updatedAt: string;
+  dueDate: string | null;
 }
 
 export const mockIssues: MockIssue[] = [
@@ -24,6 +25,7 @@ export const mockIssues: MockIssue[] = [
     assigneeId: "2",
     createdAt: "2024-03-01T09:00:00Z",
     updatedAt: "2024-03-01T09:00:00Z",
+    dueDate: "2024-03-01T09:00:00Z",
   },
   {
     id: "2",
@@ -34,7 +36,8 @@ export const mockIssues: MockIssue[] = [
     priority: "medium",
     assigneeId: "2",
     createdAt: "2024-03-02T11:00:00Z",
-    updatedAt: "2024-03-03T15:00:00Z",
+    updatedAt: "2024-03-02T11:00:00Z",
+    dueDate: "2024-03-03T15:00:00Z",
   },
   {
     id: "4",
@@ -46,6 +49,7 @@ export const mockIssues: MockIssue[] = [
     assigneeId: "1",
     createdAt: "2024-03-04T10:00:00Z",
     updatedAt: "2024-03-04T10:00:00Z",
+    dueDate: "2024-03-04T10:00:00Z",
   },
   {
     id: "5",
@@ -56,7 +60,8 @@ export const mockIssues: MockIssue[] = [
     priority: "high",
     assigneeId: "2",
     createdAt: "2024-03-05T08:30:00Z",
-    updatedAt: "2024-03-06T14:00:00Z",
+    updatedAt: "2024-03-05T08:30:00Z",
+    dueDate: "2024-03-06T14:00:00Z",
   },
   {
     id: "6",
@@ -67,7 +72,8 @@ export const mockIssues: MockIssue[] = [
     priority: "low",
     assigneeId: null,
     createdAt: "2024-02-28T08:00:00Z",
-    updatedAt: "2024-02-28T09:00:00Z",
+    updatedAt: "2024-02-28T08:00:00Z",
+    dueDate: "2024-02-28T09:00:00Z",
   },
   {
     id: "7",
@@ -80,6 +86,7 @@ export const mockIssues: MockIssue[] = [
     assigneeId: "1",
     createdAt: "2024-03-07T11:00:00Z",
     updatedAt: "2024-03-07T11:00:00Z",
+    dueDate: "2024-03-07T11:00:00Z",
   },
   {
     id: "8",
@@ -90,7 +97,8 @@ export const mockIssues: MockIssue[] = [
     priority: "medium",
     assigneeId: "2",
     createdAt: "2024-03-01T13:00:00Z",
-    updatedAt: "2024-03-02T10:00:00Z",
+    updatedAt: "2024-03-01T13:00:00Z",
+    dueDate: "2024-03-02T10:00:00Z",
   },
   {
     id: "9",
@@ -101,7 +109,8 @@ export const mockIssues: MockIssue[] = [
     priority: "medium",
     assigneeId: "1",
     createdAt: "2024-03-08T09:00:00Z",
-    updatedAt: "2024-03-09T16:00:00Z",
+    updatedAt: "2024-03-08T09:00:00Z",
+    dueDate: "2024-03-09T16:00:00Z",
   },
   {
     id: "10",
@@ -114,8 +123,8 @@ export const mockIssues: MockIssue[] = [
     assigneeId: "2",
     createdAt: "2024-03-10T14:00:00Z",
     updatedAt: "2024-03-10T14:00:00Z",
+    dueDate: "2024-03-10T14:00:00Z",
   },
-
   {
     id: "3",
     projectId: "2",
@@ -125,7 +134,8 @@ export const mockIssues: MockIssue[] = [
     priority: "low",
     assigneeId: null,
     createdAt: "2024-02-25T08:00:00Z",
-    updatedAt: "2024-03-05T16:00:00Z",
+    updatedAt: "2024-02-25T08:00:00Z",
+    dueDate: "2024-03-05T16:00:00Z",
   },
   {
     id: "11",
@@ -136,7 +146,8 @@ export const mockIssues: MockIssue[] = [
     priority: "high",
     assigneeId: "3",
     createdAt: "2024-03-02T09:00:00Z",
-    updatedAt: "2024-03-04T11:00:00Z",
+    updatedAt: "2024-03-02T09:00:00Z",
+    dueDate: "2024-03-04T11:00:00Z",
   },
   {
     id: "12",
@@ -148,6 +159,7 @@ export const mockIssues: MockIssue[] = [
     assigneeId: "1",
     createdAt: "2024-03-05T10:00:00Z",
     updatedAt: "2024-03-05T10:00:00Z",
+    dueDate: "2024-03-05T10:00:00Z",
   },
   {
     id: "13",
@@ -158,7 +170,8 @@ export const mockIssues: MockIssue[] = [
     priority: "medium",
     assigneeId: "3",
     createdAt: "2024-02-20T08:00:00Z",
-    updatedAt: "2024-02-22T17:00:00Z",
+    updatedAt: "2024-02-20T08:00:00Z",
+    dueDate: "2024-02-22T17:00:00Z",
   },
   {
     id: "14",
@@ -170,6 +183,7 @@ export const mockIssues: MockIssue[] = [
     assigneeId: "2",
     createdAt: "2024-03-06T13:00:00Z",
     updatedAt: "2024-03-06T13:00:00Z",
+    dueDate: "2024-03-06T13:00:00Z",
   },
   {
     id: "15",
@@ -180,7 +194,8 @@ export const mockIssues: MockIssue[] = [
     priority: "high",
     assigneeId: "1",
     createdAt: "2024-03-07T09:30:00Z",
-    updatedAt: "2024-03-09T14:00:00Z",
+    updatedAt: "2024-03-07T09:30:00Z",
+    dueDate: "2024-03-09T14:00:00Z",
   },
   {
     id: "16",
@@ -191,7 +206,8 @@ export const mockIssues: MockIssue[] = [
     priority: "low",
     assigneeId: "3",
     createdAt: "2024-02-28T11:00:00Z",
-    updatedAt: "2024-03-01T15:00:00Z",
+    updatedAt: "2024-02-28T11:00:00Z",
+    dueDate: "2024-03-01T15:00:00Z",
   },
   {
     id: "17",
@@ -202,9 +218,9 @@ export const mockIssues: MockIssue[] = [
     priority: "high",
     assigneeId: "2",
     createdAt: "2024-02-15T08:00:00Z",
-    updatedAt: "2024-02-15T12:00:00Z",
+    updatedAt: "2024-02-15T08:00:00Z",
+    dueDate: "2024-02-15T12:00:00Z",
   },
-
   {
     id: "18",
     projectId: "3",
@@ -215,6 +231,7 @@ export const mockIssues: MockIssue[] = [
     assigneeId: "1",
     createdAt: "2024-03-08T08:00:00Z",
     updatedAt: "2024-03-08T08:00:00Z",
+    dueDate: "2024-03-08T08:00:00Z",
   },
   {
     id: "19",
@@ -225,7 +242,8 @@ export const mockIssues: MockIssue[] = [
     priority: "medium",
     assigneeId: "3",
     createdAt: "2024-03-09T10:00:00Z",
-    updatedAt: "2024-03-11T16:00:00Z",
+    updatedAt: "2024-03-09T10:00:00Z",
+    dueDate: "2024-03-11T16:00:00Z",
   },
   {
     id: "20",
@@ -236,7 +254,8 @@ export const mockIssues: MockIssue[] = [
     priority: "low",
     assigneeId: "2",
     createdAt: "2024-03-01T09:00:00Z",
-    updatedAt: "2024-03-03T11:00:00Z",
+    updatedAt: "2024-03-01T09:00:00Z",
+    dueDate: "2024-03-03T11:00:00Z",
   },
   {
     id: "21",
@@ -248,6 +267,7 @@ export const mockIssues: MockIssue[] = [
     assigneeId: "1",
     createdAt: "2024-03-10T14:00:00Z",
     updatedAt: "2024-03-10T14:00:00Z",
+    dueDate: "2024-03-10T14:00:00Z",
   },
   {
     id: "22",
@@ -258,9 +278,9 @@ export const mockIssues: MockIssue[] = [
     priority: "low",
     assigneeId: "3",
     createdAt: "2024-03-11T11:00:00Z",
-    updatedAt: "2024-03-12T09:00:00Z",
+    updatedAt: "2024-03-11T11:00:00Z",
+    dueDate: "2024-03-12T09:00:00Z",
   },
-
   {
     id: "23",
     projectId: "4",
@@ -270,7 +290,8 @@ export const mockIssues: MockIssue[] = [
     priority: "high",
     assigneeId: "2",
     createdAt: "2024-02-10T08:00:00Z",
-    updatedAt: "2024-02-15T18:00:00Z",
+    updatedAt: "2024-02-10T08:00:00Z",
+    dueDate: "2024-02-15T18:00:00Z",
   },
   {
     id: "24",
@@ -281,7 +302,8 @@ export const mockIssues: MockIssue[] = [
     priority: "medium",
     assigneeId: "1",
     createdAt: "2024-03-05T09:00:00Z",
-    updatedAt: "2024-03-08T14:00:00Z",
+    updatedAt: "2024-03-05T09:00:00Z",
+    dueDate: "2024-03-08T14:00:00Z",
   },
   {
     id: "25",
@@ -293,5 +315,6 @@ export const mockIssues: MockIssue[] = [
     assigneeId: "3",
     createdAt: "2024-03-12T10:00:00Z",
     updatedAt: "2024-03-12T10:00:00Z",
+    dueDate: "2024-03-12T10:00:00Z",
   },
 ];

@@ -6,6 +6,7 @@ import { DashboardPage, IssuesPage, ProjectsPage } from "./lazyPages";
 import ProjectLayout from "@/layouts/ProjectLayout";
 import TeamPage from "@/features/projects/pages/TeamPage";
 import SettingsPage from "@/features/projects/pages/SettingsPage";
+import ProfilePage from "@/features/auth/pages/ProfilePage";
 
 export const protectedRoutes: RouteObject[] = [
   {
@@ -18,7 +19,6 @@ export const protectedRoutes: RouteObject[] = [
       { path: "/", Component: DashboardPage },
       { path: "/projects", Component: ProjectsPage },
 
-      // 👇 NESTED ROUTES: ProjectLayout is the parent, tabs are the children
       {
         path: "/projects/:projectId",
         Component: ProjectLayout,
@@ -33,7 +33,23 @@ export const protectedRoutes: RouteObject[] = [
         ],
       },
 
-      { path: "/issues", Component: IssuesPage }, // Keep this if you need a global issues page
+      { path: "/issues", Component: IssuesPage },
     ],
+  },
+  {
+    path: "/projects/:projectId",
+    Component: ProjectLayout,
+    children: [
+      { index: true, element: <Navigate to="issues" replace /> },
+      { path: "issues", Component: IssuesPage },
+    ],
+  },
+  {
+    path: "/profile",
+    element: (
+      <ProtectedRoute>
+        <ProfilePage />
+      </ProtectedRoute>
+    ),
   },
 ];

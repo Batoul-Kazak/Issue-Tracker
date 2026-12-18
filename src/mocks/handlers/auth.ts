@@ -64,4 +64,20 @@ export const authHandlers = [
       { status: 201 },
     );
   }),
+  http.patch("/api/users/me", async ({ request }) => {
+    const body = (await request.json()) as { displayName: string };
+
+    const userIndex = mockUsers.findIndex((u) => u.email === "test@test.com");
+
+    if (userIndex !== -1) {
+      mockUsers[userIndex].name = body.displayName;
+    }
+
+    return HttpResponse.json({
+      id: "1",
+      name: body.displayName,
+      email: "test@test.com",
+      role: "viewer",
+    });
+  }),
 ];

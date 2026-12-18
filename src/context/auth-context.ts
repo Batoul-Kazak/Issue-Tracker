@@ -9,6 +9,7 @@ type AuthContextType = {
   login: (email: string, password: string) => Promise<void>;
   signup: (data: SignupFormData) => Promise<void>;
   logout: () => void;
+  updateUser: (newUser: string) => void;
 };
 
 export const AuthContext = createContext<AuthContextType | undefined>(

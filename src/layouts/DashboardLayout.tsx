@@ -4,12 +4,14 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun, LogOut } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export function DashboardLayout() {
   const { logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const { isDark, toggleTheme } = useTheme();
+  const { user } = useAuth();
 
   const handleLogout = () => {
     logout();
@@ -93,6 +95,13 @@ export function DashboardLayout() {
               <LogOut className="h-4 w-4 mr-2" />
               <span className="hidden sm:inline">Logout</span>
             </Button>
+            <Link to="/profile">
+              <Avatar className="h-10 w-10 place-self-center cursor-pointer">
+                <AvatarFallback className="text-lg bg-brand-500 text-white">
+                  {user?.name.slice(0, 1).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+            </Link>
           </div>
         </header>
 

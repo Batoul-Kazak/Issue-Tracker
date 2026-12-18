@@ -32,9 +32,23 @@ export function AuthContextProvider({
     setUser(null);
   };
 
+  const updateUser = (newName: string) => {
+    console.log(`Updating user name to ${newName}...`);
+
+    if (!user) return;
+    setUser({ ...user, name: newName });
+  };
+
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: !!user, login, signup, logout }}
+      value={{
+        updateUser,
+        user,
+        isAuthenticated: !!user,
+        login,
+        signup,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>
