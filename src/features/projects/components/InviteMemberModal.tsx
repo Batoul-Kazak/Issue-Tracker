@@ -67,16 +67,19 @@ export function InviteMemberModal({
             <FormField
               control={form.control}
               name="email"
-              render={({ field }) => (
+              render={({ field: { ref, ...restField } }) => (
                 <FormItem>
                   <FormLabel className="block text-sm font-medium text-foreground mb-1">
                     Email Address
                   </FormLabel>
                   <FormControl>
                     <Input
-                      ref={emailInputRef}
+                      ref={(e) => {
+                        ref(e);
+                        emailInputRef.current = e;
+                      }}
                       placeholder="colleague@company.com"
-                      {...field}
+                      {...restField}
                       className="w-full px-3 py-2 rounded-md border border-input bg-background text-foreground focus:ring-2 focus:ring-ring outline-none"
                     />
                   </FormControl>
